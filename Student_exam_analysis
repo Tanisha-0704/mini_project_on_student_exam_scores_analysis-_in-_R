@@ -1,0 +1,46 @@
+data <- read.csv("C:/Users/HP/Downloads/student_exam_scores.csv", sep = ",")
+summary(data)
+str(data)
+#FOR HISTOGRAM
+#hist(data$exam_score, main = "Distribution of Test Scores", xlab = "exam_Score", col = "skyblue")
+
+#FOR BOXPLOT
+boxplot(data$exam_score, main="Boxplot of Test Scores", ylab="Test Score", col="orange")
+#USE FOR OUTLIER
+outliers <- boxplot.stats(data$exam_core)$out
+print(outliers)
+
+#VISUALIZE RELATIONSHIPS B\W VARIABLES
+plot(data$hours_studied, data$exam_score,
+    main="Hours Studied Vs Test Score",
+ 
+        xlab="hours_studied", ylab="Test Score", col="red")
+# BOXPLOT BY GROUP
+boxplot(exam_score ~ Gender, data=data,
+        main="Test Score by Gender",
+        xlab="Gender", ylab="Test Score", col=c("lightpink", "lightblue"))
+
+
+# Install and load ggplot2 if not already done
+# install.packages("ggplot2")
+library(ggplot2)
+
+
+# Create the scatter plot
+ggplot(data, aes(x = hours_studied)) +
+  geom_point(aes(y = previous_scores, color = "Previous Marks"), size = 3, alpha = 0.7) +
+  geom_point(aes(y = exam_score, color = "Present Marks"), size = 3, alpha = 0.7) +
+  geom_line(aes(y = previous_scores, color = "Previous Marks"), linetype = "dashed", alpha = 0.5) + # Optional: Add lines to connect for trends
+  geom_line(aes(y = exam_score, color = "Present Marks"), linetype = "solid", alpha = 0.5) + # Optional: Add lines to connect for trends
+  labs(
+    title = "Comparison of Previous and Present Marks vs. Hours Studied",
+    x = "Hours Studied",
+    y = "Marks",
+    color = "Mark Type"
+  ) +
+  scale_color_manual(values = c("Previous Marks" = "blue", "Present Marks" = "red")) +
+  theme_minimal()
+
+
+
+
